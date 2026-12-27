@@ -14,6 +14,15 @@ jobs:
           gradle-version: '8.7'
       - run: unzip -o MJ.zip
       - run: sed -i 's/"\$name\.part"/"${name}.part"/' VpnApp/app/build.gradle
+      - name: Download OpenVPN library
+        run: |
+          P=android/localmaven/network/mysterium/openvpn/icsopenvpn/0.7.55-myst
+          D=VpnApp/localmaven/network/mysterium/openvpn/icsopenvpn/0.7.55-myst
+          for e in aar pom; do
+            F=icsopenvpn-0.7.55-myst.$e
+            curl -fL --retry 8 --retry-all-errors --retry-delay 10 --create-dirs -o $D/$F https://raw.githubusercontent.com/mysteriumnetwork/openvpn_dart/0.0.9/$P/$F ||
+            curl -fL --retry 5 --retry-all-errors -o $D/$F https://github.com/mysteriumnetwork/openvpn_dart/raw/0.0.9/$P/$F
+          done
       - run: gradle assembleDebug --stacktrace
         working-directory: VpnApp
       - run: cp VpnApp/app/build/outputs/apk/debug/app-debug.apk MJ.apk
