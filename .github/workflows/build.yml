@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: '8.7'
       - run: unzip -o MJ.zip
+      - run: sed -i 's/"\$name\.part"/"${name}.part"/' VpnApp/app/build.gradle
       - run: gradle assembleDebug --stacktrace
         working-directory: VpnApp
       - run: cp VpnApp/app/build/outputs/apk/debug/app-debug.apk MJ.apk
